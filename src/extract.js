@@ -18,6 +18,7 @@ const JSON_FORMAT = is.arrayOf(
 const LINGUI_FORMAT = is.objectOf(
   is.shape({
     defaults: is.maybe(is.string),
+    message: is.maybe(is.string),
   }),
 );
 
@@ -41,18 +42,16 @@ const normalize: (any, string) => AssertionType<typeof JSON_FORMAT> = (
 ) => {
   switch (format) {
     case 'minimal':
-      return Object.keys(is(json, MINIMAL_FORMAT)).map((key) => ({
+      return Object.entries(is(json, MINIMAL_FORMAT)).map(([key, value]) => ({
         id: normalizeId(key),
-        // when in `minimal` format, the name of the key in the source is
-        // the default message
-        defaultMessage: normalizeMessage(key),
+        defaultMessage: normalizeMessage(value),
       }));
     case 'lingui':
       // eslint-disable-next-line no-case-declarations
       const parsed = is(json, LINGUI_FORMAT);
       return Object.keys(is(json, LINGUI_FORMAT)).map((key) => ({
         id: normalizeId(key),
-        defaultMessage: normalizeMessage(parsed[key].defaults || key),
+        defaultMessage: normalizeMessage(parsed[key].message || parsed[key].defaults || key),
       }));
     case 'json':
     default:

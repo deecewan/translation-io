@@ -1,6 +1,6 @@
 {
-  "name": "translation-io",
-  "version": "0.3.4",
+  "name": "@tanda/translation-io",
+  "version": "0.3.5",
   "author": "David Buchan-Swanson <david.buchanswanson@gmail.com>",
   "license": "MIT",
   "bin": {
@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@deecewan/commander": "^2.16.1",
-    "axios": "^0.18.0",
+    "axios": "^0.21.1",
     "chalk": "^2.4.1",
     "glob": "^7.1.2",
     "mkdirp": "^0.5.1",
